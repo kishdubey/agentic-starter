@@ -18,7 +18,11 @@ async function localLinks(from, body) {
     if (href.startsWith('#') || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href)) continue;
     const target = new URL(href, from);
     const file = new URL(target.pathname, target);
-    if (!file.href.startsWith(repo.href) || !(await stat(file, { throwIfNoEntry: false }))) {
+    const exists = file.href.startsWith(repo.href) && await stat(file).catch((error) => {
+      if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return undefined;
+      throw error;
+    });
+    if (!exists) {
       errors.push(`${label(from)} has a broken or out-of-repo link to ${href}.`);
       continue;
     }
