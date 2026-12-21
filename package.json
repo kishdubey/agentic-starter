@@ -1,0 +1,13 @@
+{
+  "name": "agentic-starter",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.24.0"
+  },
+  "scripts": {
+    "verify": "node scripts/check-agent-files.mjs && node scripts/wiki-lint.mjs",
+    "wiki:lint": "node scripts/wiki-lint.mjs",
+    "verify:web": "npm --prefix web run build && npm --prefix web run typecheck"
+  }
+}
