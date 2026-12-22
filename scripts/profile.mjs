@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const coreRemovals = ['web', 'scripts/verify-web.mjs', 'docs/worktrees.md', 'docs/dogfooding.md'];
+const coreRemovals = ['web', 'scripts/verify-web.mjs', 'docs/worktrees.md'];
 const liteRemovals = [
   '.agents', '.claude', '.github/ISSUE_TEMPLATE', '.github/pull_request_template.md',
   '.github/workflows/skill-review.yml', 'docs', 'knowledge', 'third_party', 't3.json',
@@ -111,6 +111,13 @@ ${coreLinks}
     ['.github/workflows/verify.yml', workflow],
     ['.github/dependabot.yml', dependabot],
   ]);
+  if (!lite && tracked.has('docs/dogfooding.md')) {
+    edit.set('docs/dogfooding.md', read('docs/dogfooding.md')
+      .replace(/ A good web task is [^\n]*/, '')
+      .replace(/^- Give one agent [^\n]*/m,
+        '- Give one agent the issue and acceptance checks. Add a test for each changed behavior.')
+      .replace(' the README prompt.', ' a read-only request to find the project review workflow.'));
+  }
   const add = new Map();
   if (lite) {
     add.set('scripts/main.mjs', "console.log('Hello from Agentic Starter Lite.');\n");
