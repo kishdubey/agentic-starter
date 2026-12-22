@@ -8,7 +8,7 @@ const coreRemovals = ['web', 'scripts/verify-web.mjs', 'docs/worktrees.md'];
 const liteRemovals = [
   '.agents', '.claude', '.github/ISSUE_TEMPLATE', '.github/pull_request_template.md',
   '.github/workflows/skill-review.yml', 'docs', 'knowledge', 'third_party', 't3.json',
-  'scripts/check-agent-files.mjs', 'scripts/db.mjs', 'scripts/profile.mjs',
+  'scripts/check-agent-files.mjs', 'scripts/benchmark-skills.mjs', 'scripts/db.mjs', 'scripts/profile.mjs',
   'scripts/reach.mjs', 'scripts/review-skills.mjs', 'scripts/skills.mjs', 'scripts/skill-manifest.json',
   'scripts/wiki-lint.mjs', 'tests/db.test.mjs', 'tests/integrity.test.mjs',
   'tests/profile.test.mjs', 'tests/reach.test.mjs', 'tests/skills.test.mjs',
@@ -35,7 +35,7 @@ const coreAgents = `# Project instructions
 
 - Read the issue and acceptance checks first. Use one writing agent per worktree. Review the exact commit in a separate read-only session.
 - Use \`poteto-mode\` for substantial work and \`project-wiki\` to query or update [project knowledge](knowledge/index.md). Check claims against source, tests and [decisions](docs/decisions/).
-- Use \`project-agent-reach\` for public links when built-in browsing falls short. Keep secrets, signed URLs and production data outside agent worktrees.
+- When installed, use \`project-agent-reach\` for public links when built-in browsing falls short. Keep secrets, signed URLs and production data outside agent worktrees.
 - Run \`npm run verify\` before handoff. Report the results and any untested paths.
 - Get explicit authorization for pushes, PRs, merges, deployments and other external writes.
 `;
@@ -95,6 +95,7 @@ ${coreLinks}
     .replace(/^      - run: npm run verify:e2e\n/m, '');
   if (lite) {
     workflow = workflow
+      .replace(/^  pull-requests: read\n/m, '')
       .replace(/^  pull_request_review:\n    types: \[submitted, dismissed\]\n/m, '')
       .replace(/^      - name: Review vendored skill changes\n(?: {8,}[^\n]*\n)*/m, '')
       .replace(/^          fetch-depth: 0\n/m, '');

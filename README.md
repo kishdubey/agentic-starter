@@ -7,10 +7,18 @@ Give Claude Code, Codex and OpenCode the same project instructions, engineering 
 ## Start a project
 
 1. Create a repository with the link above, choose its visibility and clone **your new repository**. Use Git with symlinks enabled on macOS, Linux or the WSL Linux filesystem.
-2. Use Node.js 22.24.0 with npm. From the root, run `npm run verify:quick`. This checks the agent files, wiki and starter regression tests with Node alone.
-3. **Keeping the web app?** Run `npm ci --prefix web` and `npm run verify`. Start it with `npm --prefix web run dev`, open [localhost:3000](http://localhost:3000) and click **Check service health**.
-4. **Using another stack?** Delete `web/` in your generated repo. Root verification and CI skip the web steps automatically. Remove the npm entry for `/web` in [Dependabot](.github/dependabot.yml) and add your product checks to `verify` in [package.json](package.json).
-5. Open your checkout in an installed agent client. Try this first task.
+2. Use Node.js 22.24.0 with npm. Choose a [profile](docs/profiles.md) before adding your own files. Omit `--apply` to preview changes.
+3. Run `npm run verify` after the setup step below. Review and commit profile changes in your new repository.
+
+| Profile | Best for | Setup |
+| --- | --- | --- |
+| Full (default) | Next.js apps | `npm ci --prefix web` |
+| Core | APIs and libraries with Pstack and the wiki | `npm run profile -- core --apply` |
+| Lite | Small Node.js scripts with a single test | `npm run profile -- lite --apply` |
+
+For Full, run `npm --prefix web run dev`, open the URL printed in your terminal and click **Check service health**. [Parallel checkouts](docs/worktrees.md) get separate ports and local environment files. Full and Core also support [disposable PostgreSQL](docs/database.md).
+
+Try this first task in Full or Core.
 
 > Read AGENTS.md and use project-wiki to find the review workflow. Cite the source record, locate the Pstack bug-fix playbook and run npm run verify. Report the results without editing files.
 
@@ -22,18 +30,20 @@ Replace the sample project knowledge and this README as your project takes shape
 
 Claude Code and Codex can use their own sign-ins. For a local model, run Ollama alongside OpenCode 2 and select a downloaded, tool-capable `ollama/…` model. [OpenCode models](https://opencode.ai/docs/models)
 
-For a shared interface, enable your clients in **T3 Code → Settings → Providers** and start in **Supervised** mode. [t3.json](t3.json) defaults new threads to Git worktrees. Each task gets its own checkout. Processes can still share credentials, network access and ports. Give each worktree its own development data and use one writer per task. [T3 permissions](https://t3.codes/docs/permission-modes)
+For a shared interface, enable your clients in **T3 Code → Settings → Providers** and start in **Supervised** mode. [t3.json](t3.json) defaults new threads to Git worktrees. Each task gets its own checkout. Processes can still share credentials, network access and ports. Use one writer per task. External services need their own isolation. [T3 permissions](https://t3.codes/docs/permission-modes)
 
 For local-only work, configure Ollama on loopback with `OLLAMA_NO_CLOUD=1`, set T3's background text generation to a local endpoint and restrict network access. Agent Reach sends URLs to an external service. [Ollama settings](https://docs.ollama.com/faq) · [T3 text generation](https://t3.codes/docs/text-generation)
 
 ## What agents can use
 
+Run `npm run skills -- list` for the installed inventory or `npm run skills -- updates` to compare upstream versions. [Skill maintenance](docs/skills.md) covers removal, review and measuring context use.
+
 | Tool | When to use it |
 | --- | --- |
 | [Pstack](third_party/pstack/PROVENANCE.md) | Ask for `poteto-mode` to investigate a bug, design a change or plan verification. Delegation depends on your client. |
 | [LLM Wiki](knowledge/index.md) | Use `project-wiki` to look up evidence or update a page. Record lasting choices in [decision records](docs/decisions/). |
-| [UI Skills](third_party/ui-skills/PROVENANCE.md) | Use `baseline-ui` for Tailwind polish, `improve-ui` for an audit and `fixing-accessibility` for accessibility. Follow the project's [web design guide](web/DESIGN.md) when present. |
-| [Agent Reach](.agents/skills/project-agent-reach/SKILL.md) | Use `project-agent-reach` to read a public page when built-in browsing falls short. |
+| [UI Skills](third_party/ui-skills/PROVENANCE.md) | When installed, use `baseline-ui` for Tailwind polish, `improve-ui` for an audit and `fixing-accessibility` for accessibility. Follow the project's [web design guide](web/DESIGN.md) when present. |
+| [Agent Reach](scripts/reach.mjs) | When installed, use `project-agent-reach` to read a public page when built-in browsing falls short. |
 
 ## Read a public page
 
@@ -50,7 +60,7 @@ npm run --silent reach -- web read https://example.com
 | --- | --- |
 | `npm run verify:quick` | Skill metadata, references and mirrors, wiki integrity and regression tests |
 | `npm run verify` | Quick checks plus Biome, TypeScript, Vitest and production build when web is present |
-| `npm run verify:e2e` | Playwright against the most recent production build on port 4173 |
+| `npm run verify:e2e` | Playwright against the most recent production build on a temporary loopback port |
 
 Before the first browser run, install Chromium with `npm --prefix web exec -- playwright install chromium`. Rebuild with `npm run verify` after changes. [GitHub Actions](.github/workflows/verify.yml) runs verification and browser tests on pull requests, pushes to main and manual dispatch.
 
