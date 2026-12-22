@@ -10,6 +10,12 @@ Start with one real change you expect to use again. A good web task is to show t
 - Ask a second client to review the exact commit in read-only mode. Pass the issue, base and head SHAs, acceptance checks and test results. Have the writer address confirmed findings.
 - Open a PR. Confirm the workflow starts automatically and checks the latest commit. In a disposable branch, try a broken wiki link, confirm CI fails and remove the link. Enable required checks after confirming the job name on your repo.
 
+## Private repository setup
+
+Run `npm run setup` once in a fresh, trusted GitHub.com clone before choosing a profile. Use a signed-in GitHub CLI with repository administration access. The command reads the Git origin, verifies the template ID and saves only `enabled=true` through the [Actions permissions API](https://docs.github.com/en/rest/actions/permissions#set-github-actions-permissions-for-a-repository). It checks that the policy stayed identical. This worked in a private trial where automatic delivery had previously been unreliable. GitHub does not guarantee that saving the setting fixes every trigger issue.
+
+The template button copies files. It cannot run an admin operation in a new owner's account. Setup works in a developer shell or a trusted cloud shell with Git, Node and GitHub CLI. No maintainer token is involved. If the repository has a custom policy or prior workflow runs, setup leaves it alone. With no admin access, use `npm run verify:quick` locally and ask the owner to check Actions.
+
 ## If no check appears
 
 Look for **Actions → Verify** on the latest PR commit. Check for merge conflicts, a disabled workflow or a commit message that skips CI. A queued or failing run means the trigger already worked.

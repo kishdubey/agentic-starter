@@ -8,6 +8,7 @@ const coreRemovals = ['web', 'scripts/verify-web.mjs', 'docs/worktrees.md'];
 const liteRemovals = [
   '.agents', '.claude', '.github/ISSUE_TEMPLATE', '.github/pull_request_template.md',
   '.github/workflows/skill-review.yml', 'docs', 'knowledge', 'third_party', 't3.json',
+  'scripts/setup-actions.mjs', 'tests/setup-actions.test.mjs',
   'scripts/check-agent-files.mjs', 'scripts/benchmark-skills.mjs', 'scripts/db.mjs', 'scripts/profile.mjs',
   'scripts/reach.mjs', 'scripts/review-skills.mjs', 'scripts/skills.mjs', 'scripts/skill-manifest.json',
   'scripts/wiki-lint.mjs', 'tests/db.test.mjs', 'tests/integrity.test.mjs',

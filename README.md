@@ -7,8 +7,9 @@ Give Claude Code, Codex and OpenCode the same project instructions, engineering 
 ## Start a project
 
 1. Create a repository with the link above, choose its visibility and clone **your new repository**. Use Git with symlinks enabled on macOS, Linux or the WSL Linux filesystem.
-2. Use Node.js 22.24.0 with npm. Choose a [profile](docs/profiles.md) before adding your own files. Omit `--apply` to preview changes.
-3. Run `npm run verify` after the setup step below. Review and commit profile changes in your new repository.
+2. Use Node.js 22.24.0 with npm. For a **private repository**, sign in to the [GitHub CLI](https://cli.github.com/) with `gh auth login` and run `npm run setup` in the new clone before the first push. Public projects can run `npm run verify:quick` directly.
+3. Choose a [profile](docs/profiles.md) before adding your own files. Omit `--apply` to preview changes.
+4. Run `npm run verify` after the setup step below. Review and commit profile changes in your new repository.
 
 | Profile | Best for | Setup |
 | --- | --- | --- |
@@ -21,6 +22,8 @@ For Full, run `npm --prefix web run dev`, open the URL printed in your terminal 
 Try this first task in Full or Core.
 
 > Read AGENTS.md and use project-wiki to find the review workflow. Cite the source record, locate the Pstack bug-fix playbook and run npm run verify. Report the results without editing files.
+
+**What setup does.** The command uses your GitHub admin access once to save the existing enabled state of Actions, then runs local checks. It only writes to a private `origin` generated from this template with default Actions permissions and no workflow history. It never disables Actions or installs a background service. See the [setup details](docs/dogfooding.md#private-repository-setup).
 
 On your first pull request, confirm **Verify** starts automatically. If it doesn’t, follow the [Actions recovery steps](docs/dogfooding.md#if-no-check-appears).
 
