@@ -9,7 +9,7 @@ Give Claude Code, Codex and OpenCode the same project instructions, engineering 
 Use Node.js 22.24.0 with npm, Git with symlinks enabled, and [GitHub CLI](https://cli.github.com/) signed in with `gh auth login`. Run this from the directory where you want your project folder.
 
 ```sh
-npx --yes github:kishdubey/agentic-starter my-app
+npx --yes https://github.com/kishdubey/agentic-starter/archive/refs/heads/main.tar.gz my-app
 ```
 
 Choose **Full** for Next.js, **Core** for an API or library, or **Lite** for a small Node.js script. Press Enter for Full. To skip the prompt, append `--profile core`, `--profile lite` or `--profile full`. Use `owner/my-app` to target an organization where you can create and administer private repositories.

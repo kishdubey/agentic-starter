@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const template = 'kishdubey/agentic-starter';
 const profiles = ['full', 'core', 'lite'];
-const usage = 'Usage: npx github:kishdubey/agentic-starter [owner/]name [--profile full|core|lite]';
+const usage = 'Usage: npx https://github.com/kishdubey/agentic-starter/archive/refs/heads/main.tar.gz [owner/]name [--profile full|core|lite]';
 const credentials = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential'];
 
 function run(cwd, executable, args, capture = false) {
