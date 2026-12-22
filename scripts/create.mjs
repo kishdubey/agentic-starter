@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { lstatSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 
 const template = 'kishdubey/agentic-starter';
@@ -17,7 +18,7 @@ function run(cwd, executable, args, capture = false) {
   })?.trim();
 }
 
-export async function create(args, { cwd = process.cwd(), execute = run, ask } = {}) {
+export async function create(args, { cwd = process.cwd(), execute = run, ask, pause = sleep } = {}) {
   if (args.length === 1 && ['-h', '--help'].includes(args[0])) return console.log(usage);
   const [target, flag, value] = args;
   if (![1, 3].includes(args.length) || (args.length === 3 && flag !== '--profile') ||
@@ -38,10 +39,20 @@ export async function create(args, { cwd = process.cwd(), execute = run, ask } =
 
   execute(cwd, 'gh', ['repo', 'create', repo, '--private', '--template', template]);
   const url = 'https://github.com/' + repo;
-  let step = 'clone';
+  let step = 'template generation';
   try {
+    // GitHub can accept clones before it has populated the default branch.
+    console.log('Waiting for GitHub to copy the template…');
+    for (let attempt = 0; ; attempt++) {
+      const head = execute(cwd, 'git', [...credentials, 'ls-remote', url + '.git', 'HEAD'], true);
+      if (/^[a-f0-9]{40}\s+HEAD$/.test(head)) break;
+      if (attempt === 30) throw new Error('No default commit yet. When files appear on GitHub, clone the repo and follow manual setup.');
+      await pause(2000);
+    }
+    step = 'clone';
     execute(cwd, 'git', [...credentials, 'clone', url + '.git', dir]);
     const git = (...parts) => execute(dir, 'git', parts, true);
+    git('cat-file', '-e', 'HEAD:package.json');
     if (git('remote', 'get-url', 'origin') !== url + '.git' || git('status', '--porcelain')) {
       throw new Error('Expected a clean clone with the new repository as origin.');
     }
