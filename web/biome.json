@@ -1,0 +1,4 @@
+{
+  "files": { "includes": ["**", "!!**/.next", "!!**/playwright-report", "!!**/test-results", "!next-env.d.ts"] },
+  "css": { "parser": { "tailwindDirectives": true } }
+}
