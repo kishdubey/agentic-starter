@@ -8,7 +8,7 @@ const skillNames = (await readdir(codexSkills, { withFileTypes: true }))
   .map((entry) => entry.name)
   .sort();
 
-const requiredSkills = ['poteto-mode', 'project-wiki', 'project-agent-reach'];
+const requiredSkills = ['poteto-mode', 'project-wiki'];
 // These files are loaded by the skill host or launcher rather than linked in Markdown.
 const implicitSupportFiles = {
   'improve-ui': ['agents/openai.yaml'],
