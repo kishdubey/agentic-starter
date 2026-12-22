@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
-  experimental: { agentFeedback: false },
+  agentRules: false,
+  experimental: { agentFeedback: false, agentUpgrade: false },
 };
 
 export default config;

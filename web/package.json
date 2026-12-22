@@ -2,7 +2,7 @@
   "name": "starter-web",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build && node scripts/copy-standalone-assets.mjs",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",

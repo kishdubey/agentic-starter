@@ -1,0 +1,97 @@
+{
+  "pstack": {
+    "skills": [
+      "architect",
+      "arena",
+      "benchmark-checklist",
+      "blast-radius",
+      "bro",
+      "correct",
+      "create-formal-verification-skill",
+      "create-verification-skill",
+      "figure-it-out",
+      "how",
+      "in-your-own-words",
+      "interrogate",
+      "ketchup",
+      "ketchup-video",
+      "maintain-formal-verification-skill",
+      "maintain-verification-skill",
+      "no-comments",
+      "poteto-mode",
+      "principle-attack-the-premise",
+      "principle-boundary-discipline",
+      "principle-build-the-lever",
+      "principle-encode-lessons-in-structure",
+      "principle-exhaust-the-design-space",
+      "principle-experience-first",
+      "principle-explain-the-number",
+      "principle-fix-root-causes",
+      "principle-foundational-thinking",
+      "principle-guard-the-context-window",
+      "principle-laziness-protocol",
+      "principle-make-operations-idempotent",
+      "principle-migrate-callers-then-delete-legacy-apis",
+      "principle-minimize-reader-load",
+      "principle-model-the-domain",
+      "principle-never-block-on-the-human",
+      "principle-outcome-oriented-execution",
+      "principle-prove-it-works",
+      "principle-redesign-from-first-principles",
+      "principle-separate-before-serializing-shared-state",
+      "principle-sequence-verifiable-units",
+      "principle-subtract-before-you-add",
+      "principle-test-behavior-not-implementation",
+      "principle-type-system-discipline",
+      "recall",
+      "sharpen",
+      "show-me-your-work",
+      "statechart",
+      "swarm",
+      "tdd",
+      "teach",
+      "technical-writing",
+      "typescript-best-practices",
+      "unslop",
+      "why"
+    ],
+    "upstream": {
+      "repository": "painhardcore/pstack",
+      "kind": "release",
+      "pin": "v1.2.1",
+      "commit": "9cff01709d27e76b9ca26cbd89ecc5e75d61cf98"
+    }
+  },
+  "wiki": {
+    "skills": [
+      "project-wiki"
+    ]
+  },
+  "ui": {
+    "skills": [
+      "baseline-ui",
+      "create-design-md",
+      "fixing-accessibility",
+      "fixing-metadata",
+      "fixing-motion-performance",
+      "improve-ui"
+    ],
+    "removable": true,
+    "upstream": {
+      "repository": "ibelick/skills",
+      "kind": "commit",
+      "pin": "62ac2c76e189f040b8088e45be3ff4508b04f1b1"
+    }
+  },
+  "reach": {
+    "skills": [
+      "project-agent-reach"
+    ],
+    "removable": true,
+    "upstream": {
+      "repository": "Panniantong/Agent-Reach",
+      "kind": "release",
+      "pin": "v1.6.2"
+    }
+  }
+}

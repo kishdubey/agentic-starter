@@ -11,6 +11,9 @@
     "verify:web": "npm --prefix web run verify",
     "verify:e2e": "node scripts/verify-web.mjs test:e2e",
     "wiki:lint": "node scripts/wiki-lint.mjs",
-    "reach": "node scripts/reach.mjs"
+    "reach": "node scripts/reach.mjs",
+    "db": "node scripts/db.mjs",
+    "profile": "node scripts/profile.mjs",
+    "skills": "node scripts/skills.mjs"
   }
 }
