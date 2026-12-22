@@ -1,6 +1,6 @@
 # Agentic Starter
 
-Start a project where **Claude Code, Codex, and local models** share the same instructions, workflows, and checks. This GitHub template includes **Pstack** for engineering playbooks, a **Git-backed LLM Wiki** for project knowledge, and an optional **Next.js** app.
+Start a project where **Claude Code, Codex, and local models** share the same instructions, workflows, and checks. This GitHub template includes **Pstack** for engineering playbooks, a **Git-backed LLM Wiki** for project knowledge, **Agent Reach** for public-source research, and **UI Skills** for interface work. An optional **Next.js** app is included.
 
 **[Use this template →](https://github.com/kishdubey/agentic-starter/generate)**
 
@@ -26,9 +26,26 @@ Use macOS, Linux, or WSL with the repo on its Linux filesystem so Git can preser
 | [Shared instructions](AGENTS.md) | Give every agent the same project rules and verification command. [Claude’s entry point](CLAUDE.md) imports the shared instructions. |
 | [Pstack](third_party/pstack/PROVENANCE.md) | Provides pinned playbooks for investigating bugs, designing features, and proving changes work. Ask your agent to use `poteto-mode` for substantial tasks. |
 | [LLM Wiki](knowledge/index.md) | Gives agents durable context in Markdown. Use `project-wiki` to query it or update pages with cited source records. [Wiki schema](knowledge/SCHEMA.md) |
+| [Agent Reach](https://github.com/Panniantong/Agent-Reach) | Adds a pinned launcher and the `project-agent-reach` skill for reading public sources when built-in browsing comes up short. |
+| [UI Skills](third_party/ui-skills/PROVENANCE.md) | Includes six pinned skills for UI design reviews, accessibility, metadata, and motion performance. |
 | [T3 worktrees](t3.json) | Give each writing task a separate checkout and a **Verify** action. For independent review, pass a second agent the exact commit, acceptance checks, and results. |
 | [GitHub Actions](.github/workflows/verify.yml) | Runs core verification and the web build on pull requests and pushes to `main`. The [issue](.github/ISSUE_TEMPLATE/task.md) and [PR](.github/pull_request_template.md) templates capture acceptance checks and evidence. |
 | [Optional Next.js app](web/) | Gives web projects a buildable TypeScript starting point with a health endpoint. |
+
+## Research public sources with Agent Reach
+
+Ask your agent to use `project-agent-reach` for a public link its built-in browser cannot read. To try the pinned Agent Reach CLI from the terminal, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the repo root.
+
+```sh
+npm run --silent reach -- version
+npm run --silent reach -- read https://example.com --backend public-web
+```
+
+The first invocation downloads the pinned GitHub release. Agent Reach is optional for project setup and verification. [Agent Reach v1.6.2](https://github.com/Panniantong/Agent-Reach/releases/tag/v1.6.2)
+
+## Use the UI skills
+
+Ask your agent to use `baseline-ui` when building or polishing a screen, `improve-ui` to review an existing interface, or `fixing-accessibility` for an accessibility pass. The skills are already in the template. [Bundled skills and source pin](third_party/ui-skills/PROVENANCE.md) · [UI Skills registry](https://github.com/ibelick/ui-skills)
 
 ## Run a local model
 
@@ -51,4 +68,4 @@ If your project uses another stack, remove `web/` and its `verify-web` npm scrip
 
 ## License
 
-The starter is available under the [MIT License](LICENSE). The bundled Pstack material includes its own [MIT license and attribution](third_party/pstack/LICENSE). See [Pstack provenance](third_party/pstack/PROVENANCE.md) for the upstream source and exact version.
+The starter is available under the [MIT License](LICENSE). The bundled [Pstack](third_party/pstack/LICENSE) and [UI Skills](third_party/ui-skills/LICENSE) files retain their upstream MIT licenses and attribution.

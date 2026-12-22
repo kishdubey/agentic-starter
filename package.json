@@ -8,6 +8,7 @@
   "scripts": {
     "verify": "node scripts/check-agent-files.mjs && node scripts/wiki-lint.mjs",
     "wiki:lint": "node scripts/wiki-lint.mjs",
-    "verify:web": "npm --prefix web run build && npm --prefix web run typecheck"
+    "verify:web": "npm --prefix web run build && npm --prefix web run typecheck",
+    "reach": "uvx --from https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.2/agent-reach.zip agent-reach"
   }
 }
