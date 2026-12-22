@@ -2,7 +2,9 @@
 
 Reviewed: 2026-12-21
 
-T3 Code opens a worktree for new threads by default. All three agent lanes share the project instructions in [AGENTS.md](../../AGENTS.md). Pstack provides workflow skills and `npm run verify` checks project configuration and the wiki. Review agents get the exact commit and acceptance checks to inspect.
+Give one writer a worktree and a task with acceptance checks. Run `npm run verify:quick` during edits and `npm run verify` before handoff. Web changes also need `npm run verify:e2e` against the new build.
+
+Pass the reviewer the issue, base and head SHAs, acceptance checks and test results. The reviewer reports findings and the writer makes corrections. Record recurring failures in tests and durable findings in the wiki.
 
 ## Sources
 

@@ -6,9 +6,11 @@
     "node": ">=22.24.0"
   },
   "scripts": {
-    "verify": "node scripts/check-agent-files.mjs && node scripts/wiki-lint.mjs",
+    "verify": "npm run verify:quick && node scripts/verify-web.mjs verify",
+    "verify:quick": "node scripts/check-agent-files.mjs && npm run wiki:lint && node --test tests/*.test.mjs",
+    "verify:web": "npm --prefix web run verify",
+    "verify:e2e": "node scripts/verify-web.mjs test:e2e",
     "wiki:lint": "node scripts/wiki-lint.mjs",
-    "verify:web": "npm --prefix web run build && npm --prefix web run typecheck",
-    "reach": "uvx --from https://github.com/Panniantong/Agent-Reach/releases/download/v1.6.2/agent-reach.zip agent-reach"
+    "reach": "node scripts/reach.mjs"
   }
 }

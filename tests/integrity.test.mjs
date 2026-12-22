@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -31,8 +31,8 @@ function run(repo, script, expectedError) {
 test('checks skill references, metadata, and mirrors while allowing optional skills to be pruned', async (t) => {
   const repo = await fixture(t, ['.agents', '.claude', 'AGENTS.md', 'CLAUDE.md', 't3.json', 'knowledge']);
   const script = 'check-agent-files';
-  await rm(join(repo, '.agents/skills/fixing-metadata'), { recursive: true });
-  await rm(join(repo, '.claude/skills/fixing-metadata'));
+  await rm(join(repo, '.agents/skills/fixing-metadata'), { recursive: true, force: true });
+  await rm(join(repo, '.claude/skills/fixing-metadata'), { force: true });
   run(repo, script);
 
   const playbook = join(repo, '.agents/skills/poteto-mode/playbooks/feature.md');
@@ -58,7 +58,16 @@ test('checks skill references, metadata, and mirrors while allowing optional ski
 });
 
 test('checks wiki page titles, raw links, log dates, and schema links', async (t) => {
-  const repo = await fixture(t, ['knowledge', 'AGENTS.md', 't3.json', 'docs', 'third_party']);
+  const repo = await fixture(t, []);
+  const wiki = join(repo, 'knowledge');
+  await mkdir(join(wiki, 'pages'), { recursive: true });
+  await mkdir(join(wiki, 'raw'));
+  await writeFile(join(wiki, 'SCHEMA.md'), '# Schema\n');
+  await writeFile(join(wiki, 'index.md'), '# Index\n[Page](pages/agent-workflow.md)\n');
+  await writeFile(join(wiki, 'log.md'), '# Log\n');
+  await writeFile(join(wiki, 'raw/starter-configuration.md'), '# Evidence\nObserved: 2026-12-21\n');
+  await writeFile(join(wiki, 'pages/agent-workflow.md'),
+    '# Workflow\nReviewed: 2026-12-21\n## Sources\n[Source](../raw/starter-configuration.md)\n');
   const script = 'wiki-lint';
   run(repo, script);
 
