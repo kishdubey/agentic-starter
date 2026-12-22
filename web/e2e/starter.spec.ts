@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('checks deployment health from the landing page', async ({ page }) => {
   await page.goto('/');
