@@ -10,6 +10,12 @@ Start with one real change you expect to use again. A good web task is to show t
 - Ask a second client to review the exact commit in read-only mode. Pass the issue, base and head SHAs, acceptance checks and test results. Have the writer address confirmed findings.
 - Open a PR. Confirm the workflow starts automatically and checks the latest commit. In a disposable branch, try a broken wiki link, confirm CI fails and remove the link. Enable required checks after confirming the job name on your repo.
 
+## If no check appears
+
+Open **Actions → Verify** and look for a run on the latest PR commit. If there is none, confirm Actions is enabled, the workflow is active and the branch has no merge conflicts. For a trusted branch in your repository, choose **Run workflow** and select the PR branch. Compare the run’s commit with the PR head before relying on the result.
+
+A manual run tests the selected branch. It does not prove automatic triggers work or test GitHub’s proposed merge. Confirm an automatic PR run before making `verify` a required check.
+
 ## Scorecard
 
 Keep one row per attempt in your own project. Count failures and timeouts. Record subscription quotas separately from metered charges.
