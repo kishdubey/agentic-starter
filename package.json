@@ -1,6 +1,9 @@
 {
   "name": "agentic-starter",
   "private": true,
+  "version": "0.3.1",
+  "bin": { "create-agentic-starter": "scripts/create.mjs" },
+  "files": ["scripts/create.mjs"],
   "type": "module",
   "engines": {
     "node": ">=22.24.0"
