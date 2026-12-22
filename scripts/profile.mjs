@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const coreRemovals = ['web', 'scripts/verify-web.mjs', 'docs/worktrees.md'];
+const coreRemovals = ['scripts/create.mjs', 'tests/create.test.mjs', 'web', 'scripts/verify-web.mjs', 'docs/worktrees.md'];
 const liteRemovals = [
   '.agents', '.claude', '.github/ISSUE_TEMPLATE', '.github/pull_request_template.md',
   '.github/workflows/skill-review.yml', 'docs', 'knowledge', 'third_party', 't3.json',
@@ -66,6 +66,8 @@ async function makePlan(profile, tracked) {
   const remove = [...tracked].filter((path) =>
     removals.some((target) => path === target || path.startsWith(target + '/')));
   const pkg = JSON.parse(read('package.json'));
+  delete pkg.bin;
+  delete pkg.files;
   const scripts = pkg.scripts;
   delete scripts['verify:web'];
   delete scripts['verify:e2e'];

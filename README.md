@@ -4,7 +4,21 @@ Give Claude Code, Codex and OpenCode the same project instructions, engineering 
 
 **[Use this template](https://github.com/kishdubey/agentic-starter/generate)** · [First project checklist](docs/dogfooding.md) · [Agent instructions](AGENTS.md)
 
-## Start a project
+## Start a private project
+
+Use Node.js 22.24.0 with npm, Git with symlinks enabled, and [GitHub CLI](https://cli.github.com/) signed in with `gh auth login`. Run this from the directory where you want your project folder.
+
+```sh
+npx --yes https://github.com/kishdubey/agentic-starter/archive/refs/heads/main.tar.gz my-app
+```
+
+Choose **Full** for Next.js, **Core** for an API or library, or **Lite** for a small Node.js script. Press Enter for Full. To skip the prompt, append `--profile core`, `--profile lite` or `--profile full`. Use `owner/my-app` to target an organization where you can create and administer private repositories.
+
+The command creates a private GitHub repository, clones it into `./my-app`, runs `npm run setup` and verifies the selected profile. Full installs the locked web dependencies. Core and Lite commit and push the trimmed project using your GitHub login and noreply address. Run `cd my-app` when it finishes.
+
+If a step fails after creation, your repo and any local files remain available. Resume at the reported step using the commands below. The creator refuses to overwrite an existing directory.
+
+## Manual setup or public projects
 
 1. Create a repository with the link above, choose its visibility and clone **your new repository**. Use Git with symlinks enabled on macOS, Linux or the WSL Linux filesystem.
 2. Use Node.js 22.24.0 with npm. For a **private repository**, sign in to the [GitHub CLI](https://cli.github.com/) with `gh auth login` and run `npm run setup` in the new clone before the first push. Public projects can run `npm run verify:quick` directly.
