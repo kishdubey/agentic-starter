@@ -8,7 +8,19 @@ const skillNames = (await readdir(codexSkills, { withFileTypes: true }))
   .map((entry) => entry.name)
   .sort();
 
-for (const required of ['poteto-mode', 'project-wiki']) {
+const requiredSkills = [
+  'poteto-mode',
+  'project-wiki',
+  'project-agent-reach',
+  'baseline-ui',
+  'create-design-md',
+  'fixing-accessibility',
+  'fixing-metadata',
+  'fixing-motion-performance',
+  'improve-ui',
+];
+
+for (const required of requiredSkills) {
   if (!skillNames.includes(required)) throw new Error(`Missing skill: ${required}`);
 }
 
