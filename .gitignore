@@ -12,3 +12,4 @@ CLAUDE.local.md
 .t3.local.json
 .DS_Store
 *.tsbuildinfo
+web/next-env.d.ts

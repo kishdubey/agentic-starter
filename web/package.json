@@ -2,7 +2,7 @@
   "name": "starter-web",
   "private": true,
   "scripts": {
-    "dev": "node scripts/ensure-local-env.mjs && next dev --hostname 127.0.0.1 --port 0",
+    "dev": "node scripts/dev.mjs",
     "build": "next build && node scripts/copy-standalone-assets.mjs",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",

@@ -157,6 +157,9 @@ async function main([profile, ...flags]) {
     throw new Error('Applying a profile requires a clean Git checkout.');
   }
   const tracked = new Set(git('ls-files', '-z').split('\0').filter(Boolean));
+  if (apply && git('ls-files', '--others', '-z', '--', '.agents/skills', '.claude/skills')) {
+    throw new Error('Move ignored local files out of skill directories before applying a profile.');
+  }
   const { remove, edit, add } = await makePlan(profile, tracked);
   for (const [path, contents] of edit) {
     if (!tracked.has(path) || !pathInfo(path)?.isFile()) {

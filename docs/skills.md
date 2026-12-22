@@ -15,7 +15,7 @@ The [manifest](../scripts/skill-manifest.json) records ownership and pins. When 
 
 The Verify workflow checks pull requests that add or modify skill files, mirrors, third-party material, the existing pin manifest or the Reach launcher. Have another repository owner, member or collaborator approve the latest commit. Submitting a review starts verification again. Removal-only changes do not require this approval. On a solo project, invite a reviewer before proposing an upgrade.
 
-Require `verify` on the default branch to enforce the check. Direct pushes and manual workflow runs lack PR review context. Repository administrators control bypasses. The update command never installs anything.
+The workflow runs the checker from the PR base commit once it exists there. Require `verify` on the default branch. The check guards the normal PR path. Direct pushes, manual runs and edits to the workflow itself can bypass it. For stronger enforcement, protect the workflow and checker with required code-owner reviews or an organization ruleset. The update command never installs anything.
 
 ## Measure client context
 

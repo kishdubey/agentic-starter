@@ -35,7 +35,13 @@ jobs:
         if: github.event.pull_request != null
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/review-skills.mjs
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          if git cat-file -e "$BASE_SHA:scripts/review-skills.mjs" 2>/dev/null; then
+            git show "$BASE_SHA:scripts/review-skills.mjs" > "$RUNNER_TEMP/review-skills.mjs"
+            node "$RUNNER_TEMP/review-skills.mjs"
+          fi
       - name: Install web dependencies
         if: hashFiles('web/package-lock.json') != ''
         run: npm ci --prefix web --ignore-scripts

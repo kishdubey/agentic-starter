@@ -1,5 +1,5 @@
 import { spawn, execFileSync } from 'node:child_process';
-import { appendFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { watchFile, appendFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
@@ -51,6 +51,9 @@ try {
   env.DATABASE_URL = url.href;
   env.DATABASE_SCHEMA = schema;
   child = spawn(command, args, { env, stdio: 'inherit', detached: true });
+  watchFile(process.cwd(), { persistent: false, interval: 1000 }, (current, previous) => {
+    if (!current.nlink || current.ino !== previous.ino) process.emit('SIGTERM');
+  });
   const [code] = await once(child, 'exit');
   process.exitCode = code ?? (signal === 'SIGINT' ? 130 : 1);
 } finally {
