@@ -12,9 +12,15 @@ Start with one real change you expect to use again. A good web task is to show t
 
 ## If no check appears
 
-Open **Actions → Verify** and look for a run on the latest PR commit. If there is none, confirm Actions is enabled, the workflow is active and the branch has no merge conflicts. For a trusted branch in your repository, choose **Run workflow** and select the PR branch. Compare the run’s commit with the PR head before relying on the result.
+Look for **Actions → Verify** on the latest PR commit. Check for merge conflicts, a disabled workflow or a commit message that skips CI. A queued or failing run means the trigger already worked.
 
-A manual run tests the selected branch. It does not prove automatic triggers work or test GitHub’s proposed merge. Confirm an automatic PR run before making `verify` a required check.
+In two private repositories generated from this template, GitHub reported Actions as enabled but created no runs on pushes or PRs. Refreshing the repository setting restored both triggers.
+
+1. If the repository is idle and you have admin access, open **Settings → Actions → General**. Record the current Actions permissions. Respect any organization restrictions.
+2. Disable Actions for the repository and save. Immediately restore the previous policy and save again. This affects every workflow in the repository. Toggling just **Verify** did not fix our trial.
+3. Reopen a test PR or push another commit to it. Confirm a `pull_request` run for the latest SHA and a `push` run after merging to `main`. Check both before requiring `verify`.
+
+For a one-off test of a trusted branch, select **Actions → Verify → Run workflow** and choose the branch. This checks the branch alone. It does not confirm automatic delivery or test GitHub’s proposed merge.
 
 ## Scorecard
 

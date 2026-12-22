@@ -14,6 +14,8 @@ Give Claude Code, Codex and OpenCode the same project instructions, engineering 
 
 > Read AGENTS.md and use project-wiki to find the review workflow. Cite the source record, locate the Pstack bug-fix playbook and run npm run verify. Report the results without editing files.
 
+On your first pull request, confirm **Verify** starts automatically. If it doesn’t, follow the [Actions recovery steps](docs/dogfooding.md#if-no-check-appears).
+
 Replace the sample project knowledge and this README as your project takes shape. Changes to the template reach new repositories. Bring updates into existing projects through reviewed changes.
 
 ## Choose a client
