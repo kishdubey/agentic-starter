@@ -1,4 +1,5 @@
-import { lstat, readFile, readdir, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { lstat, readFile, readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import manifest from './skill-manifest.json' with { type: 'json' };
 
@@ -9,6 +10,11 @@ const mirrors = '.claude/skills';
 export function skillRemovalPaths(group) {
   const entry = Object.hasOwn(manifest, group) && manifest[group];
   if (!entry?.removable) throw new Error('Choose a removable group: ui or reach.');
+  for (const name of entry.skills) {
+    if (typeof name !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
+      throw new Error(`Invalid bundled skill name: ${JSON.stringify(name)}`);
+    }
+  }
   return entry.skills.flatMap((name) => [`${canonical}/${name}`, `${mirrors}/${name}`]);
 }
 
@@ -34,6 +40,10 @@ async function list() {
 
 async function updates() {
   const installed = new Set((await inventory()).map(({ group }) => group));
+  const launcher = await lstat(new URL('scripts/reach.mjs', repo)).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (launcher?.isFile()) installed.add('reach');
   for (const [group, { upstream }] of Object.entries(manifest)) {
     if (!upstream || !installed.has(group)) continue;
     const { repository, pin, kind, commit } = upstream;
@@ -67,11 +77,28 @@ async function remove(group, apply) {
     });
     if (info && !info.isDirectory()) throw new Error(`Expected a directory at ${parent}.`);
   }
-  for (const path of paths) {
-    if (apply) await rm(new URL(path, repo), { recursive: true, force: true });
-    console.log(`${apply ? 'Removed if present' : 'Would remove if present'} ${path}`);
+  if (!apply) {
+    for (const path of paths) console.log(`Would remove if present ${path}`);
+    console.log('Pass --apply to remove these paths.');
+    return;
   }
-  if (!apply) console.log('Pass --apply to remove these paths.');
+
+  const git = (...args) => execFileSync('git', ['--literal-pathspecs', ...args], { cwd: repo, encoding: 'utf8' });
+  if (git('rev-parse', '--show-prefix').trim()) throw new Error('Apply removal from the root of a Git checkout.');
+  const localWork = [
+    git('diff', '--name-only', '-z', '--', ...paths),
+    git('diff', '--cached', '--name-only', '--diff-filter=d', '-z', '--', ...paths),
+    git('ls-files', '--others', '-z', '--', ...paths),
+  ].join('').split('\0').filter(Boolean);
+  if (localWork.length) {
+    throw new Error(`Local changes in skill paths: ${[...new Set(localWork)].map((path) => JSON.stringify(path)).join(', ')}`);
+  }
+  const tracked = git('ls-files', '-z', '--', ...paths).split('\0').filter(Boolean);
+  if (!tracked.length) {
+    console.log(`No tracked ${group} skills to remove.`);
+    return;
+  }
+  process.stdout.write(git('rm', '--', ...tracked));
 }
 
 async function main([command, group, option, ...rest]) {
